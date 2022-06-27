@@ -93,7 +93,7 @@ Plug 'tpope/vim-commentary'
 Plug 'mbbill/undotree', { 'on': 'UndotreeToggle' }
   let g:undotree_WindowLayout = 2
   nnoremap U :UndotreeToggle<CR>
-Plug 'vim-scripts/ReplaceWithRegister'
+Plug 'inkarkat/vim-ReplaceWithRegister'
 Plug 'AndrewRadev/splitjoin.vim'
   let g:splitjoin_split_mapping = ''
   let g:splitjoin_join_mapping = ''
@@ -201,6 +201,10 @@ Plug 'w0rp/ale'
   let g:ale_lint_delay = 1000
   nmap ]a <Plug>(ale_next_wrap)
   nmap [a <Plug>(ale_previous_wrap)
+
+if has('nvim')
+  Plug 'github/copilot.vim'
+endif
 
 call plug#end()
 endif
