@@ -346,6 +346,19 @@ silicopy() {
   silicon --to-clipboard --background '#fff0' --theme 'Solarized (light)' --shadow-blur-radius 20 "$@"
 }
 
+# https://www.paulirish.com/2021/video-stabilization-with-ffmpeg-and-vidstab
+# brew install ffmpeg libvidstab
+stabilze() {
+  # The first pass ('detect') generates stabilization data and saves to `transforms.trf`
+  # The `-f null -` tells ffmpeg there's no output video file
+  ffmpeg -i "$1" -vf vidstabdetect -f null -
+
+  # The second pass ('transform') uses the .trf and creates the new stabilized video.
+  ffmpeg -i "$1" -vf vidstabtransform "${1%.*}.mp4"
+
+  rm -f transforms.trf
+}
+
 # fzf (https://github.com/junegunn/fzf)
 # --------------------------------------------------------------------
 
@@ -615,6 +628,7 @@ if [[ $- =~ i ]]; then
   bind '"\C-g\C-g": "$(_gg)\e\C-e\er"'
 fi
 
+# brew install bash-completion@2
 [[ -r /usr/local/etc/profile.d/bash_completion.sh ]] && . /usr/local/etc/profile.d/bash_completion.sh
 [[ -r /usr/local/etc/bash_completion.d/kubectl ]] && . /usr/local/etc/bash_completion.d/kubectl
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash

@@ -195,7 +195,7 @@ endif
 
 " Lint
 Plug 'w0rp/ale'
-  let g:ale_linters = {'java': [], 'yaml': [], 'scala': [], 'clojure': []}
+  let g:ale_linters = {'ruby': ['rubocop'], 'yaml': [], 'scala': [], 'clojure': []}
   let g:ale_fixers = {'ruby': ['rubocop']}
   let g:ale_ruby_rubocop_auto_correct_all = 1
   let g:ale_lint_delay = 1000
@@ -240,7 +240,7 @@ set list
 set listchars=tab:\|\ ,
 set virtualedit=block
 set nojoinspaces
-set diffopt=filler,vertical
+set diffopt=internal,filler,closeoff,vertical
 set autoread
 set clipboard=unnamed
 set foldlevelstart=99
