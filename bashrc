@@ -466,7 +466,7 @@ fco() {
 # prco - checkout github pull request
 prco() {
   FZF_DEFAULT_COMMAND='GH_FORCE_TTY=95% gh pr list --limit=1000' \
-    fzf-tmux -p 80%,100% --height 40% --ansi \
+    fzf-tmux -p 80%,100% --exit-0 --ansi \
         --border vertical --info inline --reverse --header-lines 3 \
         --preview 'GH_FORCE_TTY=$FZF_PREVIEW_COLUMNS gh pr view --comments {1}' \
         --preview-window up:border-down \
