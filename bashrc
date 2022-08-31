@@ -463,6 +463,17 @@ fco() {
   [ -n "$selected" ] && git checkout "$selected"
 }
 
+# prco - checkout github pull request
+prco() {
+  GH_FORCE_TTY=100% gh pr list --limit=1000 |
+    fzf-tmux -p 80% --height 40% --ansi \
+        --info inline --reverse --header-lines 3 \
+        --preview 'GH_FORCE_TTY=$FZF_PREVIEW_COLUMNS gh pr view {1}' \
+        --preview-window up:border-down \
+        --bind 'ctrl-o:execute-silent:gh pr view --web {1}' |
+    grep -o '[0-9]*' | head -1 | xargs gh pr checkout
+}
+
 if [ -d ~/github/iTerm2-Color-Schemes/ ]; then
   ftheme() {
     local base
