@@ -192,6 +192,7 @@ if v:version >= 800 && !s:windows
   Plug 'iamcco/markdown-preview.nvim', { 'do': ':call mkdp#util#install()', 'for': 'markdown', 'on': 'MarkdownPreview' }
   Plug 'neoclide/coc.nvim', {'branch': 'release', 'do': { -> coc#util#install() }}
 endif
+Plug 'hashivim/vim-terraform'
 
 " Lint
 Plug 'w0rp/ale'
